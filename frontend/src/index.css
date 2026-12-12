@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/*
+ * Sistema visual de Vigía Clima Perú
+ * - Base clara; azul SOLO para navegación y rutas.
+ * - Rojo, naranja y amarillo SOLO para peligro y alertas.
+ * - Violeta para la precipitación: no se confunde con la ruta ni con el peligro.
+ * - Verde solo para "confirmado".
+ * - Espaciado en múltiplos de 4 px. Radios: 12 (controles), 16 (tarjetas), 24 (paneles).
+ * - Tipografía: Bricolage Grotesque para títulos y cifras, Figtree para el texto.
+ */
+@theme {
+  --font-sans: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", system-ui, sans-serif;
+
+  --color-fondo: #f3f6fb;
+  --color-papel: #ffffff;
+  --color-tinta: #0f1b2d;
+  --color-apagado: #55657b;
+  --color-linea: #d9e2ee;
+
+  /* Navegación y ruta */
+  --color-ruta: #1565ff;
+  --color-ruta-oscuro: #0a45c2;
+  --color-ruta-suave: #e5eeff;
+
+  /* Peligro (reservado para alertas) */
+  --color-grado-1: #1a8a4f;
+  --color-grado-2: #c28a00;
+  --color-grado-3: #e0620d;
+  --color-grado-4: #c8261b;
+
+  /* Precipitación */
+  --color-lluvia-1: #ece6ff;
+  --color-lluvia-2: #c9b8ff;
+  --color-lluvia-3: #a387f5;
+  --color-lluvia-4: #7c4dde;
+  --color-lluvia-5: #5428b5;
+  --color-lluvia-6: #321070;
+
+  --color-ok: #0c7a52;
+  --color-ok-suave: #e2f5ec;
+  --color-error: #b42318;
+  --color-aviso-suave: #fff4d6;
+  --color-peligro: #c8261b; /* rojo para TEXTO de peligro; grado-4 es para fondos con texto blanco */
+  --color-peligro-suave: #fdecea;
+  --color-alerta-suave: #ffedd5;
+  --color-ruta-hover: #0a45c2;
+  /* Avisos y botones de cierre sobre fondo oscuro fijo */
+  --color-toast: #0f1b2d;
+  --color-barra: #60a5fa;
+  --color-barra-activa: #1e3a8a;
+  --color-esqueleto-a: #e8eef6;
+  --color-esqueleto-b: #f4f7fb;
+
+  /* Nombres heredados que usan las pantallas de gestión: apuntan a la paleta nueva */
+  --color-marca: var(--color-ruta);
+  --color-marca-suave: var(--color-ruta-suave);
+
+  --radius-control: 12px;
+  --radius-tarjeta: 16px;
+  --radius-panel: 24px;
+  --shadow-flota: 0 6px 20px rgb(15 27 45 / 0.14), 0 1px 3px rgb(15 27 45 / 0.12);
+}
+
+/*
+ * Modo oscuro: solo cambian las variables. Ningún componente tiene colores propios de un modo.
+ * Azul noche y gris grafito, sin negro puro. El azul institucional se mantiene.
+ * Los colores de peligro se aclaran un poco para conservar el contraste sobre fondo oscuro.
+ */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-fondo: #0e1520;
+  --color-papel: #161f2d;
+  --color-tinta: #e7edf6;
+  --color-apagado: #9dacc2;
+  --color-linea: #2a374c;
+
+  --color-ruta: #1565ff;
+  --color-ruta-oscuro: #8fb5ff;
+  --color-ruta-suave: #172a52;
+  --color-ruta-hover: #0f58e8;
+
+  --color-grado-1: #2fb36b;
+  --color-grado-2: #e0a800;
+  --color-grado-3: #f07a2a;
+  --color-grado-4: #cf3328;
+  --color-peligro: #ff8a80;
+
+  --color-ok: #3ccf91;
+  --color-ok-suave: #12302a;
+  --color-error: #ff8f85;
+  --color-aviso-suave: #3a2f14;
+  --color-peligro-suave: #3b1c22;
+  --color-alerta-suave: #3a2615;
+  --color-toast: #2b3b57;
+  --color-barra: #4d8dff;
+  --color-barra-activa: #bcd3ff;
+  --color-esqueleto-a: #1c2738;
+  --color-esqueleto-b: #263449;
+  --shadow-flota: 0 6px 20px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.5);
+}
+html[data-tema="oscuro"] { background: #0e1520; }
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+h1, h2, h3, .titulo { font-family: var(--font-display); letter-spacing: -0.01em; }
+.cifra { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+:focus-visible { outline: 3px solid var(--color-ruta); outline-offset: 2px; }
+
+.tarjeta { background: var(--color-papel); border: 1px solid var(--color-linea); border-radius: var(--radius-tarjeta); }
+.flota { background: var(--color-papel); border-radius: var(--radius-tarjeta); box-shadow: var(--shadow-flota); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; border-radius: var(--radius-control);
+  font-weight: 700; font-size: 0.9rem; border: 1px solid var(--color-linea);
+  background: var(--color-papel); color: var(--color-tinta); cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+.btn { text-align: center; line-height: 1.2; min-width: 0; }
+.btn > svg { flex-shrink: 0; }
+.btn:hover:not(:disabled) { background: var(--color-fondo); }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-marca, .btn-ruta { background: var(--color-ruta); border-color: var(--color-ruta); color: #fff; }
+.btn-marca:hover:not(:disabled), .btn-ruta:hover:not(:disabled) { background: var(--color-ruta-hover); }
+.btn-tinta { background: var(--color-toast); border-color: var(--color-toast); color: #fff; }
+.btn-tinta:hover:not(:disabled) { background: var(--color-toast); filter: brightness(1.15); }
+
+.campo {
+  width: 100%; min-height: 46px; padding: 0 14px; font-size: 1rem;
+  border: 1px solid var(--color-linea); border-radius: var(--radius-control); background: var(--color-papel); color: var(--color-tinta);
+}
+::placeholder { color: var(--color-apagado); opacity: 0.85; }
+
+/* Selector segmentado (capas, período, modo de viaje) */
+.segmentos { display: flex; gap: 4px; padding: 4px; background: var(--color-fondo); border-radius: 14px; }
+/* En pantallas angostas el espacio y la letra se ajustan, y el texto puede pasar a dos líneas: nada se sale ni se corta */
+.segmento {
+  flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 2px clamp(5px, 1.8vw, 12px); border-radius: 10px; border: 0; background: transparent;
+  font-weight: 700; font-size: clamp(0.74rem, 3.2vw, 0.85rem); line-height: 1.15; text-align: center; color: var(--color-apagado); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: clamp(3px, 1vw, 6px);
+  overflow-wrap: break-word; transition: background-color 0.15s, color 0.15s;
+}
+.segmento svg { flex-shrink: 0; }
+@media (max-width: 420px) { .segmentos-compactos .segmento svg { display: none; } }
+.segmento[aria-pressed="true"], .segmento[aria-checked="true"] { background: var(--color-papel); color: var(--color-ruta-oscuro); box-shadow: 0 1px 3px rgb(15 27 45 / 0.18); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; border: 1px solid var(--color-linea); background: var(--color-papel);
+}
+
+/* Esqueletos de carga */
+@keyframes brillo { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.esqueleto {
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--color-esqueleto-a) 25%, var(--color-esqueleto-b) 50%, var(--color-esqueleto-a) 75%);
+  background-size: 200% 100%; animation: brillo 1.6s linear infinite;
+}
+
+/* Mapa: controles de Leaflet debajo del botón de cuenta, atribución siempre visible */
+/*
+ * El mapa es siempre claro: sus colores son fijos y no usan las variables del tema.
+ * El modo oscuro solo cambia la interfaz (paneles, menús, botones), nunca el mapa.
+ */
+.leaflet-container { font-family: var(--font-sans); background: #e9eef5; color-scheme: light; }
+.leaflet-tooltip { font-family: var(--font-sans); font-weight: 600; border-radius: 10px; }
+.zona-segura-abajo { padding-bottom: env(safe-area-inset-bottom); }
+
+.hoja { transition: height 0.2s ease-out; }
+
+/* Sin desenfoque CSS: el filtro blur difuminaba el mapa y la parte superior. La suavidad sale del dibujo interpolado. */
+.vg-lluvia { transition: opacity 0.2s; image-rendering: auto; }
+
+/* Tu ubicación: punto azul con borde blanco, aro que late y cono de orientación */
+.vg-yo { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
+.vg-punto { width: 20px; height: 20px; border-radius: 50%; background: #1565ff; border: 3.5px solid #fff; box-shadow: 0 1px 6px rgb(15 27 45 / 0.5); position: relative; z-index: 2; }
+.vg-halo { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: rgb(21 101 255 / 0.35); animation: vg-late 2.2s ease-out infinite; }
+.vg-cono { position: absolute; inset: 0; transform-origin: 24px 24px; transition: transform 0.4s ease-out; z-index: 1; }
+@keyframes vg-late { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.leaflet-marker-draggable { cursor: grab; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .esqueleto { animation: none; }
+}

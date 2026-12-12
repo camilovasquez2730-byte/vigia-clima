@@ -1,0 +1,40 @@
+# Dependencias y compilados
+node_modules/
+dist/
+dist-ssr/
+cdk.out/
+coverage/
+*.tsbuildinfo
+*.js.map
+
+# Variables de entorno (nunca subir valores reales)
+.env
+.env.*
+*.env
+*.local
+!.env.example
+
+# Salidas y estado local de AWS
+infra/outputs.json
+infra/cdk.context.json
+.amplify/
+amplify_outputs.json
+.aws/
+
+# Claves y credenciales
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials
+cuentas-prueba*.json
+vapid*.json
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

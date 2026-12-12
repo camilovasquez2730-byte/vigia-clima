@@ -1,0 +1,11 @@
+{
+  "app": "npx tsx bin/app.ts",
+  "context": {
+    "env": "dev",
+    "remitente": "camilovasquez2730@gmail.com",
+    "operativo": "false",
+    "intervaloOficiales": "5",
+    "vapidPublica": "BO_koEAzTZfKiBCMc5xkL6x9vwq4PZq20FmxfLRC9xkQeTQTLWKdSWFscmzvPrV_ZLDGOXbSh_nefYWQYmrqKb0",
+    "urlApp": "https://preview-vvxh--vigia-clima-peru.amplify.app"
+  }
+}
