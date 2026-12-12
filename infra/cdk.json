@@ -6,6 +6,7 @@
     "operativo": "false",
     "intervaloOficiales": "5",
     "vapidPublica": "BO_koEAzTZfKiBCMc5xkL6x9vwq4PZq20FmxfLRC9xkQeTQTLWKdSWFscmzvPrV_ZLDGOXbSh_nefYWQYmrqKb0",
-    "urlApp": "https://preview-vvxh--vigia-clima-peru.amplify.app"
+    "urlApp": "https://preview-eysb--vigia-clima.amplify.app",
+    "origenesExtra": "https://preview-vvxh--vigia-clima-peru.amplify.app,https://vigia-clima.amplify.app"
   }
 }

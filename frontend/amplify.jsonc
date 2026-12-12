@@ -1,5 +1,5 @@
 {
-  "name": "vigia-clima-peru",
+  "name": "vigia-clima",
   "spa_fallback": "/index.html",
   "env": {
     "production": {},

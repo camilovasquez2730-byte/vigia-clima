@@ -33,6 +33,8 @@ interface Props extends StackProps {
   /** "true" permite enviar a autoridades reales. Por defecto solo pruebas. */
   envioOperativo: boolean
   urlApp: string
+  /** Otras direcciones de la app permitidas por CORS. */
+  origenesExtra?: string[]
   /** Cada cuántos minutos se consultan las fuentes oficiales de avisos. Por defecto 5. */
   intervaloOficialesMin: number
   /** Clave pública VAPID para notificaciones push (la privada vive en SSM Parameter Store, cifrada). */
@@ -86,7 +88,7 @@ export class VigiaStack extends Stack {
       ],
       cors: [{
         allowedMethods: [s3.HttpMethods.POST],
-        allowedOrigins: [...new Set([props.urlApp, 'http://localhost:5173'])], // desde el navegador de la app
+        allowedOrigins: [...new Set([props.urlApp, ...(props.origenesExtra ?? []), 'http://localhost:5173'])], // desde el navegador de la app
         allowedHeaders: ['*'],
         maxAge: 600,
       }],
@@ -402,7 +404,9 @@ export class VigiaStack extends Stack {
 
     const api = new apigw.HttpApi(this, 'HttpApi', {
       corsPreflight: {
-        allowOrigins: esProd ? [props.urlApp] : [...new Set([props.urlApp, 'http://localhost:5173'])],
+        allowOrigins: esProd
+          ? [...new Set([props.urlApp, ...(props.origenesExtra ?? [])])]
+          : [...new Set([props.urlApp, ...(props.origenesExtra ?? []), 'http://localhost:5173'])],
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST],
         allowHeaders: ['authorization', 'content-type'],
       },
